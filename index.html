@@ -5,16 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dian Utami's Portfolio</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
     <style>
-        /* === TEMA WARNA: HITAM, PUTIH, COKELAT === */
         :root {
-            --bg-color: #0a0a0a;         /* Hitam gelap untuk background utama */
-            --card-bg: #141414;          /* Hitam sedikit lebih terang untuk kartu */
-            --text-main: #ffffff;        /* Putih untuk teks utama */
-            --text-muted: #b3b3b3;       /* Abu-abu terang untuk teks paragraf */
-            --accent-brown: #C08B5C;     /* Cokelat keemasan untuk aksen (tombol, hover, dll) */
-            --accent-brown-dark: #8C5C53;/* Cokelat gelap */
+            --bg-color: #000000;
+            --card-bg: #0a0a0a;
+            --text-main: #ffffff;
+            --text-muted: #cccccc;
+            --accent-brown: #C59D6F;
+            --accent-brown-dark: #8C6239;
         }
 
         * {
@@ -31,7 +29,6 @@
             line-height: 1.6;
         }
 
-        /* === NAVBAR === */
         nav {
             display: flex;
             justify-content: space-between;
@@ -41,7 +38,7 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            border-bottom: 1px solid #222;
+            border-bottom: 1px solid #1a1a1a;
         }
 
         .logo {
@@ -67,15 +64,40 @@
 
         .nav-links li a:hover {
             color: var(--accent-brown);
-            text-shadow: 0 0 10px rgba(192, 139, 92, 0.5);
+            text-shadow: 0 0 10px rgba(197, 157, 111, 0.5);
         }
 
-        /* === HERO SECTION === */
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .menu-toggle:hover {
+            color: var(--accent-brown);
+        }
+
+        section {
+            padding: 80px 8%;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            color: var(--text-main);
+            margin-bottom: 50px;
+            font-weight: bold;
+        }
+
+        .section-title span {
+            color: var(--accent-brown);
+        }
+
         #hero {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 60px 8%;
             min-height: 80vh;
             gap: 40px;
         }
@@ -101,7 +123,7 @@
 
         .highlight {
             color: var(--accent-brown);
-            text-shadow: 0 0 15px rgba(192, 139, 92, 0.4);
+            text-shadow: 0 0 15px rgba(197, 157, 111, 0.4);
         }
 
         .hero-text p {
@@ -127,7 +149,7 @@
         .btn:hover {
             background-color: transparent;
             color: var(--accent-brown);
-            box-shadow: 0 0 15px rgba(192, 139, 92, 0.3);
+            box-shadow: 0 0 15px rgba(197, 157, 111, 0.3);
         }
 
         .hero-image {
@@ -141,24 +163,97 @@
             border-radius: 15px;
             object-fit: cover;
             border: 3px solid var(--accent-brown-dark);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
         }
 
-        /* === PROJECTS SECTION === */
-        #projects {
-            padding: 80px 8%;
-            text-align: center;
-            background-color: #0f0f0f;
+        #education {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #050505;
+            gap: 40px;
         }
 
-        #projects h2 {
-            font-size: 2.8rem;
-            color: var(--text-main);
-            margin-bottom: 50px;
+        .edu-content {
+            flex: 1;
         }
 
-        #projects h2 span {
+        .edu-year {
             color: var(--accent-brown);
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        .edu-title {
+            font-size: 2.2rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .edu-degree {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+        }
+
+        .edu-logo {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .edu-logo img {
+            max-width: 250px;
+            width: 100%;
+            height: auto;
+        }
+
+        #skills {
+            background-color: var(--bg-color);
+        }
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .skill-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            color: var(--text-main);
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-list li {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .skill-list li::before {
+            content: "\2022";
+            color: var(--accent-brown);
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+            position: absolute;
+            left: 0;
+            font-size: 1.5rem;
+            line-height: 1rem;
+        }
+
+        #projects {
+            text-align: center;
+            background-color: #050505;
         }
 
         .project-list {
@@ -170,13 +265,13 @@
 
         .project-card {
             background-color: var(--card-bg);
-            border: 1px solid #333;
+            border: 1px solid #1a1a1a;
             border-radius: 12px;
             padding: 20px;
             width: 350px;
             text-align: left;
             transition: transform 0.3s, border-color 0.3s;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
         }
 
         .project-card:hover {
@@ -198,9 +293,9 @@
             height: 250px; 
             overflow-y: auto; 
             border-radius: 8px;
-            border: 1px solid #333;
+            border: 1px solid #1a1a1a;
             scroll-snap-align: center;
-            background-color: #000;
+            background-color: #000000;
         }
 
         .scroll-box img {
@@ -213,14 +308,17 @@
             height: 8px;
             width: 6px;
         }
+
         .project-gallery::-webkit-scrollbar-track, .scroll-box::-webkit-scrollbar-track {
-            background: #111;
+            background: #0a0a0a;
             border-radius: 10px;
         }
+
         .project-gallery::-webkit-scrollbar-thumb, .scroll-box::-webkit-scrollbar-thumb {
             background: var(--accent-brown-dark);
             border-radius: 10px;
         }
+
         .project-gallery::-webkit-scrollbar-thumb:hover, .scroll-box::-webkit-scrollbar-thumb:hover {
             background: var(--accent-brown);
         }
@@ -246,25 +344,13 @@
             border-radius: 8px;
             object-fit: contain;
             margin-bottom: 15px;
-            border: 1px solid #333;
-            background-color: #000;
+            border: 1px solid #1a1a1a;
+            background-color: #000000;
         }
 
-        /* === CONTACT SECTION === */
         #contact {
-            padding: 80px 8%;
             text-align: center;
             background-color: var(--bg-color);
-        }
-
-        #contact h2 {
-            font-size: 2.8rem;
-            color: var(--text-main);
-            margin-bottom: 40px;
-        }
-
-        #contact h2 span {
-            color: var(--accent-brown);
         }
 
         .contact-container {
@@ -316,35 +402,68 @@
         .social-icons a:hover {
             color: var(--accent-brown);
             transform: translateY(-5px);
-            text-shadow: 0 5px 15px rgba(192, 139, 92, 0.4);
+            text-shadow: 0 5px 15px rgba(197, 157, 111, 0.4);
         }
 
-        /* === FOOTER === */
         footer {
             text-align: center;
             padding: 30px;
-            background-color: #050505;
+            background-color: #000000;
             color: var(--text-muted);
-            border-top: 1px solid #222;
+            border-top: 1px solid #1a1a1a;
         }
 
         footer span {
             color: var(--accent-brown);
         }
 
-        /* === RESPONSIVE === */
         @media (max-width: 900px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                right: 0;
+                background-color: var(--card-bg);
+                flex-direction: column;
+                width: 250px;
+                text-align: center;
+                padding: 20px 0;
+                border-bottom-left-radius: 15px;
+                box-shadow: -5px 5px 15px rgba(0,0,0,0.5);
+                display: none;
+                border: 1px solid #1a1a1a;
+                border-top: none;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                margin: 15px 0;
+            }
+
             #hero {
                 flex-direction: column;
                 text-align: center;
                 padding-top: 40px;
             }
+
             .hero-text h1 {
                 font-size: 3.5rem;
             }
+
             .hero-text p {
                 max-width: 100%;
                 margin: 0 auto 30px auto;
+            }
+
+            #education {
+                flex-direction: column;
+                text-align: center;
             }
         }
     </style>
@@ -353,8 +472,13 @@
 
     <nav>
         <div class="logo">Dian Utami.</div>
-        <ul class="nav-links">
+        <div class="menu-toggle" id="mobile-menu">
+            <i class="fa-solid fa-ellipsis-vertical"></i>
+        </div>
+        <ul class="nav-links" id="nav-links">
             <li><a href="#hero">Home</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#skills">Skills</a></li>
             <li><a href="#projects">Projects</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
@@ -372,10 +496,80 @@
         </div>
     </section>
 
+    <section id="education">
+        <div class="edu-content">
+            <h2 class="section-title">Education<span>.</span></h2>
+            <p class="edu-year">2024 - Now</p>
+            <h3 class="edu-title">Universitas Pembangunan Nasional Veteran Jakarta</h3>
+            <p class="edu-degree">Undergraduate D3<br>Information Systems</p>
+        </div>
+        <div class="edu-logo">
+            <img src="upnvj-logo.png" alt="UPNVJ Logo">
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2 class="section-title">Personal Skills<span>.</span></h2>
+        <div class="skills-container">
+            <div class="skill-column">
+                <h3>Technical Skills</h3>
+                <ul class="skill-list">
+                    <li>Web Development (HTML, CSS, JavaScript)</li>
+                    <li>Mobile Application Development (React Native)</li>
+                    <li>Database Management (MySQL, Firebase)</li>
+                    <li>API Integration</li>
+                    <li>System Analysis</li>
+                    <li>Git & GitHub</li>
+                    <li>Responsive Web Design</li>
+                </ul>
+            </div>
+            <div class="skill-column">
+                <h3>Professional Skills</h3>
+                <ul class="skill-list">
+                    <li>Problem Solving</li>
+                    <li>Communication</li>
+                    <li>Teamwork & Collaboration</li>
+                    <li>Time Management</li>
+                    <li>Adaptability</li>
+                    <li>Attention to Detail</li>
+                    <li>Critical Thinking</li>
+                </ul>
+            </div>
+            <div class="skill-column">
+                <h3>Software & Tools</h3>
+                <ul class="skill-list">
+                    <li>Visual Studio Code</li>
+                    <li>Android Studio</li>
+                    <li>Firebase Console</li>
+                    <li>GitHub</li>
+                    <li>MySQL Workbench</li>
+                    <li>Figma</li>
+                    <li>Apache NetBeans</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
     <section id="projects">
-        <h2>My <span>Projects</span></h2>
+        <h2 class="section-title">My <span>Projects</span></h2>
         <div class="project-list">
             
+            <div class="project-card">
+                <video controls>
+                    <source src="animavibe.mp4" type="video/mp4">
+                </video>
+                <h3>AnimaVibe Social App</h3>
+                <p>A social networking application built to connect users through shared content and interactions. It features user authentication, profile customization, a dynamic feed for viewing and interacting with posts (likes, comments), search functionality, and the ability to upload new content, providing a comprehensive social media experience.</p>
+            </div>
+
+            <div class="project-card">
+                <video controls>
+                    <source src="G3S0.mp4" type="video/mp4">
+                </video>
+                <h3>Inventory and Sales Management System for G3S0 Store</h3>
+                <p>A comprehensive web-based platform for the G3S0 Store to manage inventory and sales operations. The system features a robust admin dashboard for tracking products, categories, customer data, and sales records. It also includes secure user authentication (registration/login) and dynamic profile management.</p>
+            </div>
+
             <div class="project-card">
                 <div class="project-gallery">
                     <div class="scroll-box"><img src="home-user.png" alt="Halaman Home User"></div>
@@ -427,7 +621,6 @@
             <div class="project-card">
                 <video controls>
                     <source src="auth-praktikum.mp4" type="video/mp4">
-                    Maaf, browser kamu tidak mendukung pemutaran video ini.
                 </video>
                 <h3>Firebase Auth App</h3>
                 <p>A React Native mobile application built with Expo demonstrating secure authentication and authorization. Key features include email verification, biometric login (Face ID/Fingerprint), role-based access control (Admin/User), auto-logout on inactivity, and token management using a Node.js backend.</p>
@@ -436,7 +629,6 @@
             <div class="project-card">
                 <video controls>
                     <source src="moviedex.mp4" type="video/mp4">
-                    Maaf, browser kamu tidak mendukung pemutaran video ini.
                 </video>
                 <h3>MovieDex App</h3>
                 <p>A mobile catalog application for movies and TV series built with React Native and Expo. It integrates the TVMaze API to fetch real-time data, featuring genre-based browsing, detailed show summaries, dynamic search, and a favorites list managed via Context API and useReducer.</p>
@@ -445,7 +637,6 @@
             <div class="project-card">
                 <video controls>
                     <source src="todolist.mp4" type="video/mp4">
-                    Maaf, browser kamu tidak mendukung pemutaran video ini.
                 </video>
                 <h3>Task Manager & Real-time Chat</h3>
                 <p>A React Native application combining personal task management with a public real-time chat room. Features include user authentication, full CRUD operations for tasks using Firestore, and a synchronized global chat interface demonstrating real-time database capabilities.</p>
@@ -454,7 +645,6 @@
             <div class="project-card">
                 <video controls>
                     <source src="device-api.mp4" type="video/mp4">
-                    Maaf, browser kamu tidak mendukung pemutaran video ini.
                 </video>
                 <h3>React Native Device API Explorer</h3>
                 <p>An advanced React Native application built to demonstrate deep integration with native device hardware and OS features. It includes functional implementations of the device camera, GPS tracking with interactive maps, accelerometer and gyroscope sensors, local/push notifications, file system management, and device contact retrieval.</p>
@@ -464,7 +654,7 @@
     </section>
 
     <section id="contact">
-        <h2>My <span>Contact</span></h2>
+        <h2 class="section-title">My <span>Contact</span></h2>
         <div class="contact-container">
             <div class="contact-info">
                 <a href="mailto:diannutami9@gmail.com">
@@ -487,8 +677,25 @@
     </section>
 
     <footer>
-        <p>Made with <span>❤️</span> by Dian Utami | 2026</p>
+        <p>@Dian Utami | 2026</p>
     </footer>
 
+    <script>
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navLinks = document.getElementById('nav-links');
+        const navItems = document.querySelectorAll('.nav-links li a');
+
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                if (navLinks.classList.contains('active')) {
+                    navLinks.classList.remove('active');
+                }
+            });
+        });
+    </script>
 </body>
 </html>
